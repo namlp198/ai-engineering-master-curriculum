@@ -1,0 +1,7 @@
+[
+  { "file": "ds-v1.0.md", "doc_id": "wb32-ds", "version": "1.0" },
+  { "file": "ds-v2.1.md", "doc_id": "wb32-ds", "version": "2.1" },
+  { "file": "errata.md", "doc_id": "wb32-errata", "version": "1.0", "corrects": "wb32-ds@2.1/USART_CR1" },
+  { "file": "uart.c", "doc_id": "wb32-driver", "version": "0.3" },
+  { "file": "internal.md", "doc_id": "wb32-internal", "version": "1.0", "acl": ["hw-team"] }
+]

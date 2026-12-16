@@ -1,0 +1,9 @@
+{"id": "g01", "question": "VDD tối đa của WB32F4 v2.1 là bao nhiêu?", "kind": "numeric", "relevant": ["wb32-ds@2.1/Điện áp và dòng"], "expected": ["3.6 V"]}
+{"id": "g02", "question": "Dòng ra tối đa mỗi chân I/O theo datasheet v2.1?", "kind": "numeric", "relevant": ["wb32-ds@2.1/Điện áp và dòng"], "expected": ["16 mA"]}
+{"id": "g03", "question": "Dòng ra tối đa mỗi chân I/O theo datasheet v1.0?", "kind": "numeric", "relevant": ["wb32-ds@1.0/Điện áp và dòng"], "expected": ["20 mA"]}
+{"id": "g04", "question": "Địa chỉ 0x40023844 là thanh ghi nào?", "kind": "numeric", "relevant": ["wb32-ds@2.1/RCC_APB2ENR"], "expected": ["RCC_APB2ENR"]}
+{"id": "g05", "question": "Hàm uart_disable làm gì?", "kind": "text", "relevant": ["wb32-driver@0.3/uart_disable"], "expected": ["USART_CR1_UE"]}
+{"id": "g06", "question": "Có nên đặt OVER8 = 1 trong USART_CR1 khi clock 84 MHz không?", "kind": "multi", "relevant": ["wb32-ds@2.1/USART_CR1", "wb32-errata@1.0/ES-01: OVER8 của USART_CR1"], "expected": ["không"]}
+{"id": "g07", "question": "WB32F4 có bao nhiêu kênh DMA?", "kind": "unanswerable", "relevant": [], "expected": []}
+{"id": "g08", "question": "Tần số tối đa của bus CAN trên WB32F4?", "kind": "unanswerable", "relevant": [], "expected": []}
+{"id": "g09", "question": "Dòng ra tối đa mỗi chân I/O thay đổi thế nào từ v1.0 sang v2.1?", "kind": "multi", "relevant": ["wb32-ds@1.0/Điện áp và dòng", "wb32-ds@2.1/Điện áp và dòng"], "expected": ["16 mA"]}

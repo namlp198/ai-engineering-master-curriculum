@@ -8,7 +8,7 @@ Giáo trình 28 tuần (người học một mình nên dự phòng tới ~36 tu
 ## Bắt đầu
 
 1. Đọc phần A của `CURRICULUM.md`; chọn Capstone track trước M04.
-2. `uv sync`, rồi `python tools/check_labs.py` để kiểm tra môi trường (LAB-02-01 cần thêm `uv sync --group m02`, tải PyTorch; thiếu thì test đối chiếu bị skip).
+2. `uv sync`, rồi `python tools/check_labs.py` để kiểm tra môi trường (LAB-02-01 cần thêm `uv sync --group m02`, tải PyTorch; thiếu thì test đối chiếu bị skip; M04 cần thêm nhóm `m04`: `uv sync --group m02 --group m04`).
 3. Vào [00-engineering-prerequisites/](00-engineering-prerequisites/README.md): bài 0.1–0.4 và LAB-00-01…05.
 4. Qua module bằng báo cáo theo [templates/gate-report.md](templates/gate-report.md), lưu vào `reports/`.
 
@@ -20,7 +20,7 @@ Giáo trình 28 tuần (người học một mình nên dự phòng tới ~36 tu
 | M01 AI/ML fundamentals | [01-ml-fundamentals](01-ml-fundamentals/README.md) | **Đã viết** |
 | M02 LLM fundamentals | [02-llm-fundamentals](02-llm-fundamentals/README.md) | **Đã viết** |
 | M03 LLM application | [03-llm-application](03-llm-application/README.md) | **Đã viết** |
-| M04 Context & RAG | [04-context-rag](04-context-rag/README.md) | Đề cương |
+| M04 Context & RAG | [04-context-rag](04-context-rag/README.md) | **Đã viết** |
 | M05 Tools & integration | [05-tools-integration](05-tools-integration/README.md) | Đề cương |
 | M06 Agent engineering | [06-agent-engineering](06-agent-engineering/README.md) | Đề cương |
 | M07 Evaluation | [07-evaluation](07-evaluation/README.md) | Đề cương |
@@ -41,9 +41,9 @@ Ba repo nằm cùng cấp với repo này. Machine Vision chưa có repo giáo t
 
 ## Trạng thái nội dung
 
-Đã viết: **M00** (4 bài, 5 lab; LAB-00-01…03 có test, LAB-00-01/02 có lời giải tham khảo) và **M01** (4 bài, 5 lab; LAB-01-01…04 có test và lời giải tham khảo; dữ liệu log là dữ liệu tổng hợp) và **M02** (6 bài, 4 lab có test và lời giải tham khảo; test dùng mock, phần đo trên model thật người học tự chạy) và **M03** (5 bài, 4 lab có test và lời giải tham khảo: gateway, prompt registry, đầu ra có cấu trúc, phiên, REST/SSE). M04–M11 mới có README sinh từ giáo trình.
+Đã viết: **M00** (4 bài, 5 lab; LAB-00-01…03 có test, LAB-00-01/02 có lời giải tham khảo) và **M01** (4 bài, 5 lab; LAB-01-01…04 có test và lời giải tham khảo; dữ liệu log là dữ liệu tổng hợp) và **M02** (6 bài, 4 lab có test và lời giải tham khảo; test dùng mock, phần đo trên model thật người học tự chạy) và **M03** (5 bài, 4 lab có test và lời giải tham khảo: gateway, prompt registry, đầu ra có cấu trúc, phiên, REST/SSE) và **M04** (5 bài, 4 lab có test và lời giải tham khảo; tài liệu mẫu là hư cấu, chưa đo với embedding model thật). M05–M11 mới có README sinh từ giáo trình.
 
-Đã kiểm chứng trên Windows: test lời giải tham khảo, ruff, pyright. **Chưa chạy thử:** `Dockerfile`, `ci.yml`, gitleaks, LAB-00-05, `SIGTERM` trên Linux, `llm_client` và `gateway` với model thật (API Claude, Ollama), `ci-tier2.yml`, Golden Set v1 và gate 200 truy vấn.
+Đã kiểm chứng trên Windows: test lời giải tham khảo, ruff, pyright. **Chưa chạy thử:** `Dockerfile`, `ci.yml`, gitleaks, LAB-00-05, `SIGTERM` trên Linux, `llm_client` và `gateway` với model thật (API Claude, Ollama), `ci-tier2.yml`, Golden Set v1 và gate 200 truy vấn, retrieval M04 với embedding và reranker thật.
 
 ## Quy ước
 

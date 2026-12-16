@@ -35,3 +35,5 @@ Tổng ước tính 34–44 giờ, **cao hơn** 20–24 giờ của giáo trình
 Cộng thời lượng ghi trong bài và lab: M02 khoảng 31–39 giờ (bài 16–20, lab 15–19), cũng **cao hơn** ngân sách hai tuần. Đây là ước tính chưa có người học thử.
 
 M03: khoảng 32–39 giờ (bài 15–16, lab 17–24) theo cùng cách cộng, cũng vượt ngân sách.
+
+M04: khoảng 49–56 giờ (bài 18–20, lab 31–38) cho ba tuần, cũng vượt ngân sách.

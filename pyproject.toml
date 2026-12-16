@@ -16,12 +16,14 @@ dependencies = [
 dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "pyright>=1.1.380"]
 # Chỉ dùng cho test đối chiếu ở LAB-02-01: uv run --group m02 pytest ...
 m02 = ["torch>=2.2"]
+# Parser PDF và C cho M04: uv sync --group m04
+m04 = ["pdfplumber>=0.11", "reportlab>=4", "tree-sitter>=0.23", "tree-sitter-c>=0.23"]
 
 [tool.uv]
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["00-engineering-prerequisites/implementations", "01-ml-fundamentals/implementations", "02-llm-fundamentals/implementations", "03-llm-application/implementations"]
+testpaths = ["00-engineering-prerequisites/implementations", "01-ml-fundamentals/implementations", "02-llm-fundamentals/implementations", "03-llm-application/implementations", "04-context-rag/implementations"]
 addopts = "--import-mode=importlib"
 
 [tool.ruff]
@@ -32,5 +34,5 @@ target-version = "py311"
 select = ["E", "F", "I", "B", "UP", "ASYNC"]
 
 [tool.pyright]
-include = ["00-engineering-prerequisites/implementations/reference", "01-ml-fundamentals/implementations/reference", "02-llm-fundamentals/implementations/reference", "03-llm-application/implementations/reference", "tools"]
-extraPaths = ["00-engineering-prerequisites/implementations/reference", "01-ml-fundamentals/implementations/reference", "01-ml-fundamentals/implementations/lab-01-03", "02-llm-fundamentals/implementations/reference", "03-llm-application/implementations/reference"]
+include = ["00-engineering-prerequisites/implementations/reference", "01-ml-fundamentals/implementations/reference", "02-llm-fundamentals/implementations/reference", "03-llm-application/implementations/reference", "04-context-rag/implementations/reference", "tools"]
+extraPaths = ["00-engineering-prerequisites/implementations/reference", "01-ml-fundamentals/implementations/reference", "01-ml-fundamentals/implementations/lab-01-03", "02-llm-fundamentals/implementations/reference", "03-llm-application/implementations/reference", "04-context-rag/implementations/reference"]

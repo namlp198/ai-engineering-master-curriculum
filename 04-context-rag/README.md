@@ -82,3 +82,15 @@ Thiết kế hệ thống cung cấp ngữ cảnh và truy xuất tri thức chu
 - Anthropic Engineering — *Introducing Contextual Retrieval* (2024).
 - Tài liệu kỹ thuật của **Docling** (IBM) / Marker (xử lý cấu trúc PDF & bảng), **Tree-sitter** (code chunking), và `pgvector` / `Qdrant`.
 
+
+## Bài học và lab trong repo
+
+- [4.1-context-va-lua-chon](lessons/4.1-context-va-lua-chon.md)
+- [4.2-parsing-tai-lieu](lessons/4.2-parsing-tai-lieu.md)
+- [4.3-hybrid-retrieval](lessons/4.3-hybrid-retrieval.md)
+- [4.4-grounding](lessons/4.4-grounding.md)
+- [4.5-danh-gia-rag](lessons/4.5-danh-gia-rag.md)
+- [LAB-04-01](labs/LAB-04-01.md)
+- [LAB-04-02](labs/LAB-04-02.md)
+- [LAB-04-03](labs/LAB-04-03.md)
+- [LAB-04-04](labs/LAB-04-04.md)
