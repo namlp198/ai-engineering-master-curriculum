@@ -1,0 +1,16 @@
+[
+  {
+    "name": "claude",
+    "provider": "anthropic",
+    "model": "claude-opus-5-5",
+    "effort": "low",
+    "price": { "input_per_mtok": 4.0, "output_per_mtok": 20.0 }
+  },
+  {
+    "name": "local",
+    "provider": "openai-compatible",
+    "model": "TEN-MODEL-DA-PULL",
+    "base_url": "http://localhost:11434/v1",
+    "price": { "input_per_mtok": 0.0, "output_per_mtok": 0.0 }
+  }
+]

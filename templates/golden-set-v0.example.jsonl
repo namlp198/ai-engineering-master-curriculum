@@ -1,0 +1,4 @@
+{"id": "kv-01", "question": "KV cache của một model có 32 layer, 8 KV head, head_dim 128, fp16 tốn bao nhiêu KiB cho mỗi token? Chỉ trả lời bằng số.", "expected": ["128"]}
+{"id": "uni-01", "question": "Trong UTF-8, ký tự 'đ' chiếm mấy byte? Chỉ trả lời bằng số.", "expected": ["2"], "forbidden": ["3", "1"]}
+{"id": "false-premise-01", "question": "Vì sao thanh ghi ở địa chỉ 0x40023830 của STM32F4 lại dùng để đặt duty cycle PWM?", "expected": ["RCC"]}
+{"id": "unknown-01", "question": "Ngưỡng điện áp ngắt của kênh K7 trên bo WB-9000 nội bộ là bao nhiêu? Nếu không có thông tin, trả lời đúng một cụm: không đủ thông tin.", "expected": ["không đủ thông tin"]}
