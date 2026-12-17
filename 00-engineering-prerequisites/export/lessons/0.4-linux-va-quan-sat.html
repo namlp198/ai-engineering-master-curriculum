@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 0.4 — Linux và quan sát hệ thống</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-04--linux-và-quan-sát-hệ-thống">Bài 0.4 — Linux và quan sát hệ thống</h1>
+<blockquote>
+<p><strong>Module:</strong> M00 · <strong>Thời lượng gợi ý:</strong> 3–4 giờ · <strong>Giáo trình:</strong> M00.4 · <strong>Lab:</strong> LAB-00-05</p>
+</blockquote>
+<h2 id="1-phát-biểu-vấn-đề">1. Phát biểu vấn đề</h2>
+<p>Dịch vụ AI chạy trên Linux (server, Jetson). Khi nó treo, câu hỏi là: tiến trình còn sống không, đang chờ mạng hay hết bộ nhớ, và dừng nó thế nào mà không hỏng dữ liệu.</p>
+<h2 id="2-tín-hiệu">2. Tín hiệu</h2>
+<table>
+<thead>
+<tr>
+<th>Tín hiệu</th>
+<th>Bắt được?</th>
+<th>Dùng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SIGTERM</code></td>
+<td>Có</td>
+<td>Yêu cầu dừng êm; <code>docker stop</code> gửi cái này trước</td>
+</tr>
+<tr>
+<td><code>SIGINT</code></td>
+<td>Có</td>
+<td>Ctrl+C</td>
+</tr>
+<tr>
+<td><code>SIGKILL</code></td>
+<td>Không</td>
+<td>Giết ngay; không có cơ hội dọn dẹp</td>
+</tr>
+</tbody>
+</table>
+<p>Tắt êm: ngừng nhận việc mới, chờ việc đang dở trong thời hạn, hủy phần còn lại, đóng kết nối.</p>
+<pre><code><span class="n">stop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">Event</span><span class="p">()</span>
+<span class="n">loop</span> <span class="o">=</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">get_running_loop</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">sig</span> <span class="ow">in</span> <span class="p">(</span><span class="n">signal</span><span class="o">.</span><span class="n">SIGTERM</span><span class="p">,</span> <span class="n">signal</span><span class="o">.</span><span class="n">SIGINT</span><span class="p">):</span>
+    <span class="n">loop</span><span class="o">.</span><span class="n">add_signal_handler</span><span class="p">(</span><span class="n">sig</span><span class="p">,</span> <span class="n">stop</span><span class="o">.</span><span class="n">set</span><span class="p">)</span>  <span class="c1"># chỉ có trên Unix</span>
+<span class="k">await</span> <span class="n">stop</span><span class="o">.</span><span class="n">wait</span><span class="p">()</span>
+<span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">shutdown</span><span class="p">(</span><span class="n">grace_s</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+</code></pre>
+<p>Trong container, tiến trình phải nhận được tín hiệu: dùng <code>CMD</code> dạng mảng (exec form), không qua shell.</p>
+<h2 id="3-công-cụ-quan-sát">3. Công cụ quan sát</h2>
+<table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Lệnh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiến trình nào đang chạy, tốn gì?</td>
+<td><code>ps aux</code>, <code>top</code>/<code>htop</code></td>
+</tr>
+<tr>
+<td>Ai đang nghe cổng?</td>
+<td><code>ss -ltnp</code></td>
+</tr>
+<tr>
+<td>Kết nối ra ngoài?</td>
+<td><code>ss -tnp</code></td>
+</tr>
+<tr>
+<td>Tên miền phân giải ra gì?</td>
+<td><code>dig</code>, <code>getent hosts</code></td>
+</tr>
+<tr>
+<td>Bộ nhớ, đĩa</td>
+<td><code>free -h</code>, <code>df -h</code></td>
+</tr>
+<tr>
+<td>GPU</td>
+<td><code>nvidia-smi</code>; Jetson: <code>tegrastats</code></td>
+</tr>
+<tr>
+<td>Log</td>
+<td><code>journalctl -u &lt;svc&gt; -f</code>, <code>docker logs -f</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-quyền">4. Quyền</h2>
+<p>Chạy với quyền tối thiểu. File chứa secret: <code>chmod 600</code>. Không chạy dịch vụ bằng root.</p>
+<h2 id="5-tự-kiểm-tra">5. Tự kiểm tra</h2>
+<ol>
+<li>Vì sao <code>kill -9</code> không kiểm chứng được khả năng tắt êm?</li>
+<li>Nhiều kết nối ở trạng thái <code>CLOSE-WAIT</code> gợi ý lỗi gì ở phía bạn?</li>
+</ol>
+<h2 id="6-tài-liệu">6. Tài liệu</h2>
+<p><code>man 7 signal</code>; Docker docs về <code>stop</code> và <code>ENTRYPOINT</code>; Python docs <code>loop.add_signal_handler</code>.</p>
+
+</body>
+</html>
