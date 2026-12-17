@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 2.2 — Transformer và KV cache</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="bài-22--transformer-và-kv-cache">Bài 2.2 — Transformer và KV cache</h1>
+<blockquote>
+<p><strong>Module:</strong> M02 · <strong>Thời lượng gợi ý:</strong> 5–6 giờ · <strong>Giáo trình:</strong> M02.2 · <strong>Lab:</strong> LAB-02-01, LAB-02-02</p>
+</blockquote>
+<h2 id="1-phát-biểu-vấn-đề">1. Phát biểu vấn đề</h2>
+<p>Muốn biết vì sao prompt dài làm chậm, vì sao hết VRAM, thì phải biết một lượt sinh token làm những gì.</p>
+<h2 id="2-self-attention">2. Self-attention</h2>
+<p>Với mỗi vị trí, tạo ba vector từ embedding: query <code>q</code>, key <code>k</code>, value <code>v</code>.</p>
+<pre><code>Attention(Q, K, V) = softmax(Q Kᵀ / √d_k + mask) V
+</code></pre>
+<ul>
+<li><strong>Chia √d_k:</strong> tích vô hướng của hai vector ngẫu nhiên d chiều có phương sai tỷ lệ d. Không chia thì softmax dồn gần hết vào một vị trí và gradient gần 0.</li>
+<li><strong>Causal mask:</strong> đặt −∞ vào ô (i, j) với j &gt; i. Sau softmax chúng bằng 0, nên token i không nhìn thấy tương lai.</li>
+<li><strong>Multi-head:</strong> chia d thành H phần, chạy attention song song, ghép lại rồi nhân <code>W_o</code>.</li>
+</ul>
+<p>Lưu ý khi cài đặt: trừ max trước <code>exp</code> để không tràn số.</p>
+<h2 id="3-phần-còn-lại-của-một-khối">3. Phần còn lại của một khối</h2>
+<p>RMSNorm → attention → cộng residual → RMSNorm → MLP (thường là SwiGLU) → cộng residual. Vị trí được đưa vào bằng RoPE (xoay q và k theo vị trí) thay vì cộng vector vị trí.</p>
+<h2 id="4-prefill-và-decode">4. Prefill và decode</h2>
+<table>
+<thead>
+<tr>
+<th>Pha</th>
+<th>Làm gì</th>
+<th>Thường bị giới hạn bởi</th>
+<th>Chỉ số thấy được</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefill</td>
+<td>xử lý cả prompt song song</td>
+<td>tính toán</td>
+<td>TTFT</td>
+</tr>
+<tr>
+<td>Decode</td>
+<td>sinh từng token một</td>
+<td>băng thông bộ nhớ</td>
+<td>TPS</td>
+</tr>
+</tbody>
+</table>
+<p>Mỗi bước decode phải đọc lại toàn bộ trọng số và cache để sinh một token.</p>
+<h2 id="5-kv-cache">5. KV cache</h2>
+<p>Key và value của các token cũ không đổi (nhờ causal mask), nên lưu lại thay vì tính lại.</p>
+<pre><code>bytes = 2 × n_layers × n_kv_heads × head_dim × seq_len × batch × bytes_mỗi_số
+</code></pre>
+<p><strong>Ví dụ</strong> một model cỡ 8B: 32 layer, 8 KV head, head_dim 128, fp16.</p>
+<table>
+<thead>
+<tr>
+<th>Context</th>
+<th>KV cache cho 1 chuỗi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 token</td>
+<td>128 KiB</td>
+</tr>
+<tr>
+<td>4k</td>
+<td>0,5 GiB</td>
+</tr>
+<tr>
+<td>32k</td>
+<td>4 GiB</td>
+</tr>
+<tr>
+<td>128k</td>
+<td>16 GiB</td>
+</tr>
+</tbody>
+</table>
+<p><code>n_kv_heads</code> nhỏ hơn số attention head khi model dùng grouped-query attention. Lấy số thật trong file cấu hình của model, đừng suy từ tên. Batch 8 người dùng ở 32k cần 32 GiB chỉ cho cache, chưa kể trọng số.</p>
+<h2 id="6-tự-kiểm-tra">6. Tự kiểm tra</h2>
+<ol>
+<li>Bỏ causal mask thì KV cache còn đúng không? Vì sao?</li>
+<li>Lượng tử hóa trọng số xuống 4-bit có làm KV cache nhỏ đi không?</li>
+</ol>
+<h2 id="7-tài-liệu">7. Tài liệu</h2>
+<p>Vaswani và cộng sự, <em>Attention Is All You Need</em>; Jay Alammar, <em>The Illustrated Transformer</em>; kipply, <em>Transformer Inference Arithmetic</em>.</p>
+
+</body>
+</html>

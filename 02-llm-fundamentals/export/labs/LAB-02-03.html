@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="generator" content="curriculum-export">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; img-src data: 'self' file:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB-02-03 — `llm_client` và `probe`</title>
+<style>
+body { font: 16px/1.6 "Segoe UI", system-ui, sans-serif; color: #1f2328; background: #fff;
+       max-width: 900px; margin: 0 auto; padding: 24px; overflow-wrap: break-word; }
+h1, h2, h3, h4 { line-height: 1.3; break-after: avoid; }
+h1, h2 { border-bottom: 1px solid #d1d9e0; padding-bottom: .3em; }
+a { color: #0969da; }
+code { font-family: Consolas, "Cascadia Mono", monospace; font-size: .9em; background: #f0f1f3;
+       border-radius: 4px; padding: .1em .3em; }
+pre { background: #f6f8fa; border-radius: 6px; padding: 12px; overflow-x: auto; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+th, td { border: 1px solid #d1d9e0; padding: 6px 10px; text-align: left; vertical-align: top; }
+th { background: #f6f8fa; }
+tr { break-inside: avoid; }
+blockquote { margin: 1em 0; padding: 0 1em; color: #59636e; border-left: 4px solid #d1d9e0; }
+img, svg { max-width: 100%; }
+ul.contains-task-list { list-style: none; padding-left: 1em; }
+@media print {
+  body { font-size: 10.5pt; max-width: none; padding: 0; }
+  pre { white-space: pre-wrap; }
+  table { font-size: 9.5pt; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+pre .hll { background-color: #ffffcc }
+pre { background: #f8f8f8; }
+pre .c { color: #3D7B7B; font-style: italic } /* Comment */
+pre .err { border: 1px solid #F00 } /* Error */
+pre .k { color: #008000; font-weight: bold } /* Keyword */
+pre .o { color: #666 } /* Operator */
+pre .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+pre .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+pre .cp { color: #9C6500 } /* Comment.Preproc */
+pre .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+pre .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+pre .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+pre .gd { color: #A00000 } /* Generic.Deleted */
+pre .ge { font-style: italic } /* Generic.Emph */
+pre .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+pre .gr { color: #E40000 } /* Generic.Error */
+pre .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+pre .gi { color: #008400 } /* Generic.Inserted */
+pre .go { color: #717171 } /* Generic.Output */
+pre .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+pre .gs { font-weight: bold } /* Generic.Strong */
+pre .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+pre .gt { color: #04D } /* Generic.Traceback */
+pre .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+pre .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+pre .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+pre .kp { color: #008000 } /* Keyword.Pseudo */
+pre .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+pre .kt { color: #B00040 } /* Keyword.Type */
+pre .m { color: #666 } /* Literal.Number */
+pre .s { color: #BA2121 } /* Literal.String */
+pre .na { color: #687822 } /* Name.Attribute */
+pre .nb { color: #008000 } /* Name.Builtin */
+pre .nc { color: #00F; font-weight: bold } /* Name.Class */
+pre .no { color: #800 } /* Name.Constant */
+pre .nd { color: #A2F } /* Name.Decorator */
+pre .ni { color: #717171; font-weight: bold } /* Name.Entity */
+pre .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+pre .nf { color: #00F } /* Name.Function */
+pre .nl { color: #767600 } /* Name.Label */
+pre .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+pre .nt { color: #008000; font-weight: bold } /* Name.Tag */
+pre .nv { color: #19177C } /* Name.Variable */
+pre .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+pre .w { color: #BBB } /* Text.Whitespace */
+pre .mb { color: #666 } /* Literal.Number.Bin */
+pre .mf { color: #666 } /* Literal.Number.Float */
+pre .mh { color: #666 } /* Literal.Number.Hex */
+pre .mi { color: #666 } /* Literal.Number.Integer */
+pre .mo { color: #666 } /* Literal.Number.Oct */
+pre .sa { color: #BA2121 } /* Literal.String.Affix */
+pre .sb { color: #BA2121 } /* Literal.String.Backtick */
+pre .sc { color: #BA2121 } /* Literal.String.Char */
+pre .dl { color: #BA2121 } /* Literal.String.Delimiter */
+pre .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+pre .s2 { color: #BA2121 } /* Literal.String.Double */
+pre .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+pre .sh { color: #BA2121 } /* Literal.String.Heredoc */
+pre .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+pre .sx { color: #008000 } /* Literal.String.Other */
+pre .sr { color: #A45A77 } /* Literal.String.Regex */
+pre .s1 { color: #BA2121 } /* Literal.String.Single */
+pre .ss { color: #19177C } /* Literal.String.Symbol */
+pre .bp { color: #008000 } /* Name.Builtin.Pseudo */
+pre .fm { color: #00F } /* Name.Function.Magic */
+pre .vc { color: #19177C } /* Name.Variable.Class */
+pre .vg { color: #19177C } /* Name.Variable.Global */
+pre .vi { color: #19177C } /* Name.Variable.Instance */
+pre .vm { color: #19177C } /* Name.Variable.Magic */
+pre .il { color: #666 } /* Literal.Number.Integer.Long */</style>
+</head>
+<body>
+<h1 id="lab-02-03--llm_client-và-probe">LAB-02-03 — <code>llm_client</code> và <code>probe</code></h1>
+<blockquote>
+<p><strong>Bài:</strong> <a href="../lessons/2.4-dieu-khien-va-do-inference.html">2.4</a>, <a href="../lessons/2.5-ho-mo-hinh.html">2.5</a> · <strong>Thời lượng:</strong> 6–8 giờ · <strong>Mức:</strong> [A]</p>
+</blockquote>
+<h2 id="phần-a--code-không-cần-mạng-không-tốn-tiền">Phần A — Code (không cần mạng, không tốn tiền)</h2>
+<p>Viết <code>llm_client.py</code> và <code>probe.py</code> trong <code>implementations/lab-02-03/</code> cho tới khi test xanh. Test dùng <code>httpx.MockTransport</code>.</p>
+<pre><code>uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w"> </span><span class="m">02</span>-llm-fundamentals/implementations/lab-02-03
+</code></pre>
+<p>Yêu cầu hành vi: không retry ngầm; stream thiếu sự kiện kết thúc là lỗi; khóa chỉ đọc từ biến môi trường; không có <code>usage</code> thì chi phí là &quot;không biết&quot;, không phải 0.</p>
+<h2 id="phần-b--golden-set-v0">Phần B — Golden Set v0</h2>
+<p>Viết 20–30 câu sát domain vào file <code>.jsonl</code> (mẫu: <a href="../../../templates/golden-set-v0.example.jsonl">golden-set-v0.example.jsonl</a>). Mỗi câu phải có đáp án kiểm chứng được, ghi nguồn ở ghi chú của bạn. Gồm ít nhất: 3 câu tiền đề sai, 3 câu không thể biết.</p>
+<p>Bốn câu trong file mẫu chỉ để minh họa định dạng; tự kiểm lại đáp án trước khi dùng. Chấm bằng chuỗi con rất dễ sai (đáp án &quot;2&quot; khớp cả &quot;12&quot;): <strong>đọc lại toàn bộ câu trượt và ít nhất 10 câu đạt</strong>.</p>
+<h2 id="phần-c--chạy-thật">Phần C — Chạy thật</h2>
+<p>Phần này bạn tự chạy; repo chưa chạy với model thật nào.</p>
+<ol>
+<li><strong>Model local:</strong> cài Ollama hoặc llama.cpp, tải một model, sửa <code>model</code> trong <a href="../../../templates/models.example.json">models.example.json</a> (chép thành file riêng).</li>
+<li><strong>API thương mại (ví dụ Claude):</strong> đăng nhập bằng <code>ant auth login</code> (tài khoản Claude Console, tính tiền riêng, không thuộc gói claude.ai) rồi đặt token tạm cho phiên shell; hoặc đặt <code>ANTHROPIC_API_KEY</code>. Không ghi khóa vào file, không dán vào chat.</li>
+</ol>
+<pre><code><span class="nv">$env:ANTHROPIC_AUTH_TOKEN</span> <span class="p">=</span> <span class="p">(</span><span class="n">ant</span> <span class="n">auth</span> <span class="n">print-credentials</span> <span class="p">-</span><span class="n">-access-token</span><span class="p">)</span>
+</code></pre>
+<ol start="3">
+<li><strong>Ước tính tiền trước khi chạy:</strong> số lời gọi = model × mức temperature × số lần lặp × số câu. 25 câu × 5 lần = 125 lời gọi mỗi model. Chạy thử <code>--repeats 1</code> trước.</li>
+<li>Chạy (từ gốc repo, dùng code của bạn):</li>
+</ol>
+<pre><code>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span><span class="m">02</span>-llm-fundamentals/implementations/lab-02-03/probe.py<span class="w"> </span>golden.jsonl<span class="w"> </span>models.json<span class="w"> </span>--repeats<span class="w"> </span><span class="m">5</span><span class="w"> </span>--out<span class="w"> </span>results.csv
+</code></pre>
+<p><code>--temperature 0 --temperature 0.7</code> chỉ dùng được với model local; adapter Claude từ chối ngay trước khi gửi, các dòng đó được đếm là lỗi. Đo temperature thì chạy với file cấu hình chỉ có model local.</p>
+<h2 id="lưu-ý-khi-đọc-kết-quả">Lưu ý khi đọc kết quả</h2>
+<ul>
+<li>Giá trong file mẫu là giá niêm yết tại thời điểm viết. Kiểm tra bảng giá hiện hành và ghi ngày.</li>
+<li>Xem <code>stop_reason</code>: <code>max_tokens</code> hoặc <code>refusal</code> không phải &quot;model không biết&quot;.</li>
+<li>Model Claude mới có thể từ chối yêu cầu (<code>stop_reason: refusal</code>). Probe <strong>cố ý không</strong> bật chuyển tiếp sang model khác, để mọi số đo đúng là của model bạn chọn. Ứng dụng thật nên cân nhắc bật.</li>
+<li><code>results.csv</code> chứa câu trả lời: đừng commit nếu câu hỏi có dữ liệu nội bộ.</li>
+</ul>
+<h2 id="nộp">Nộp</h2>
+<p>Code; golden set; bảng so ≥ 2 model (accuracy, độ lệch giữa 5 lần, câu không ổn định, p50/p95 TTFT, TPS, USD/1000, số lỗi); cấu hình máy chạy local; ma trận quyết định 5 tiêu chí.</p>
+
+</body>
+</html>
